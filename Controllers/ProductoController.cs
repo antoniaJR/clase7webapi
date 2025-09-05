@@ -1,0 +1,27 @@
+using Microsoft.AspNetCore.Mvc;
+using webapii.Models;
+using webapii.Services;
+namespace webapii.Controllers;
+// creando las rutas 
+[ApiController]
+[Route("api/[controller]")]
+public class ProductoController : ControllerBase
+{
+    private readonly ProductoService _productoService;
+    public ProductoController(ProductoService productoService)
+    {
+        _productoService = productoService;
+    }
+    //obtener todos los datos de la ruta
+    [HttpGet]
+    public ActionResult<List<Producto>> Get()
+    {
+        return _productoService.ObtenerTodos();
+    }
+
+
+
+
+
+
+}
